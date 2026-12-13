@@ -1,6 +1,6 @@
 # pico-phoenix
 
-**pico-phoenix** is an emulator of the arcade game **Phoenix** (Amstar, 1980) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. It emulates the original board: the Intel 8085 CPU, the two tile layers, the colour PROMs, and the sound board with its discrete effect circuits and MM6221AA melody chip. The emulation is a port of the Phoenix driver of [MAME](https://www.mamedev.org/).
+**pico-phoenix** is an emulator of the arcade game **Phoenix** (Amstar, 1980) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck). It emulates the original board: the Intel 8085 CPU, the two tile layers, the colour PROMs, and the sound board with its discrete effect circuits and MM6221AA melody chip. The emulation is a port of the Phoenix driver of [MAME](https://www.mamedev.org/).
 
 It uses the same menu, display, audio and controller framework as this family of emulators:
 
