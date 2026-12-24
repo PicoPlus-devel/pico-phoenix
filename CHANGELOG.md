@@ -1,8 +1,8 @@
 # CHANGELOG
 
-**v0.4** adds support for the Adafruit Fruit Jam Touch Deck and a *Button Layout* setting, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.4.1** adds support for the PicoPocket and PicoPocket Royale handhelds.
 
-pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI/DVI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
+pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI/DVI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 # General Info
 
@@ -10,17 +10,16 @@ pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI
 
 The game ROMs are not included. Copy MAME's `phoenix.zip` to `/roms/arcade/PHOENIX` on the SD card, as it is or unzipped. See the [README](https://github.com/PicoPlus-devel/pico-phoenix#game-data).
 
+# v0.4.1
+
+- **PicoPocket and PicoPocket Royale.** The game now runs on these handhelds with a Raspberry Pi Pico 2, with their own display, buttons and speaker, standalone or started from pico-bootLoader. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-phoenix#picopocket-and-picopocket-royale) in the readme.
+
 # v0.4
 
 - **Adafruit Fruit Jam Touch Deck.** The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. *Tate mode* works with the Fruit Jam turned on its side. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-phoenix#fruit-jam-touch-deck) in the readme.
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 - **Button layout.** A NES controller now fires with B and uses the shield with A. Controllers with four face buttons follow the new *Button Layout* setting, as in pico-infonesPlus. NES, the default, fires with the bottom button and uses the shield with the right one. SNES fires with Y and uses the shield with B. Rapid fire follows the fire button and is now called *Rapid Fire on B*.
 - **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
-
-# v0.3.1
-
-- Includes the changes of v0.3_bl (see [HISTORY.md](https://github.com/PicoPlus-devel/pico-phoenix/blob/main/HISTORY.md)), which so far were only in pico-bootLoader's SD-card archive.
-- The settings menu now marks SAVE with an asterisk when a DIP switch is changed, as it does for the other settings.
 
 # previous changes
 
@@ -40,6 +39,7 @@ Wiring and assembly are the same as for the NES emulator; the Readme links go to
 | Adafruit Metro RP2350 | [picoPhoenix_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_AdafruitMetroRP2350_arm.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-metro-rp2350) |
 | Adafruit Fruit Jam | [picoPhoenix_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_AdafruitFruitJam_arm_piousb.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) |
 | Adafruit Fruit Jam with the Fruit Jam Touch Deck | [picoPhoenix_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_AdafruitFruitJamTouchDeck_arm_piousb.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) |
+| PicoPocket and PicoPocket Royale with a Pico 2 | [picoPhoenix_PicoPocket_arm.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_PicoPocket_arm.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-phoenix#picopocket-and-picopocket-royale) |
 | Waveshare RP2350-PiZero | [picoPhoenix_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_WaveShareRP2350PiZero_arm_piousb.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-infonesPlus#waveshare-rp2040rp2350-pizero-development-board) |
 | Olimex RP2040-PICO-PC with a Pico 2 | [picoPhoenix_OlimexPicoPC_arm.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_OlimexPicoPC_arm.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-infonesPlus#olimex-rp2040-pico-pc) |
 | Pico Computer 3 (PC3) | [picoPhoenix_PicoComputer3_arm.uf2](https://github.com/PicoPlus-devel/pico-phoenix/releases/latest/download/picoPhoenix_PicoComputer3_arm.uf2) | [Readme](https://github.com/PicoPlus-devel/pico-infonesPlus#pico-computer-3) |

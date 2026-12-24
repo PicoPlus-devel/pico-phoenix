@@ -1,6 +1,6 @@
 # pico-phoenix
 
-**pico-phoenix** is an emulator of the arcade game **Phoenix** (Amstar, 1980) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck). It emulates the original board: the Intel 8085 CPU, the two tile layers, the colour PROMs, and the sound board with its discrete effect circuits and MM6221AA melody chip. The emulation is a port of the Phoenix driver of [MAME](https://www.mamedev.org/).
+**pico-phoenix** is an emulator of the arcade game **Phoenix** (Amstar, 1980) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck) and the [PicoPocket handhelds](#picopocket-and-picopocket-royale). It emulates the original board: the Intel 8085 CPU, the two tile layers, the colour PROMs, and the sound board with its discrete effect circuits and MM6221AA melody chip. The emulation is a port of the Phoenix driver of [MAME](https://www.mamedev.org/).
 
 It uses the same menu, display, audio and controller framework as this family of emulators:
 
@@ -93,14 +93,15 @@ Development and testing take place on the Adafruit Fruit Jam (HW_CONFIG 8). The 
 | 17 | Pico Computer 3 | HSTX | `picoPhoenix_PicoComputer3_arm.uf2` |
 | 18 | PCB for the Waveshare RP2350-PiZero | HSTX | `picoPhoenix_WaveShareRP2350PiZeroLiuPCB_arm_piousb.uf2` |
 | 19 | Adafruit Fruit Jam with the Fruit Jam Touch Deck 2.8" | LCD | `picoPhoenix_AdafruitFruitJamTouchDeck_arm_piousb.uf2` |
+| 20 | PicoPocket and PicoPocket Royale handhelds with a Raspberry Pi Pico 2 | LCD | `picoPhoenix_PicoPocket_arm.uf2` |
 
 The [PCB for the Waveshare RP2350-PiZero](https://github.com/PicoPlus-devel/pico-infonesPlus#pcb-with-waveshare-rp2350-pizero) (HW_CONFIG 18), designed by Liu Szuping.
 
-The Adafruit Fruit Jam can also be used with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor (HW_CONFIG 19); see [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
+The Adafruit Fruit Jam can also be used with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor (HW_CONFIG 19); see [Fruit Jam Touch Deck](#fruit-jam-touch-deck). The PicoPocket and PicoPocket Royale handhelds (HW_CONFIG 20), with a Raspberry Pi Pico 2, run it with their own display, buttons and speaker; see [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale).
 
 For wiring and assembly instructions, see the setup sections of the [pico-infonesPlus README](https://github.com/PicoPlus-devel/pico-infonesPlus#setup). To flash a board, hold BOOTSEL while connecting it over USB, then copy the `.uf2` file onto the USB drive that appears.
 
-Audio is sent over HDMI. Boards with an I2S DAC (configurations 1, 8, 12, 13, 14, 17 and 18) can use it instead through the *External Audio* setting; on the Fruit Jam, plugging in headphones selects it automatically. Configuration 15 also plays the sound on its PWM audio jack. Configuration 19 has no HDMI output and always plays the sound through the speaker or the headphone jack of the Fruit Jam.
+Audio is sent over HDMI. Boards with an I2S DAC (configurations 1, 8, 12, 13, 14, 17 and 18) can use it instead through the *External Audio* setting; on the Fruit Jam, plugging in headphones selects it automatically. Configuration 15 also plays the sound on its PWM audio jack. Configuration 19 has no HDMI output and always plays the sound through the speaker or the headphone jack of the Fruit Jam, configuration 20 through the speaker of the handheld (on the PicoPocket Royale also its headphone jack).
 
 ***
 
@@ -114,6 +115,23 @@ The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) 
 - The settings menu does not offer the screen mode, the scanline type, *External Audio* or the overscan fix for the menus: the display has no scanlines and no overscan, and the sound always comes from the speaker or the headphone jack of the Fruit Jam.
 - The touch screen and the buttons of the Touch Deck are not used.
 - The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in USB drive mode also as a drive. Entering and leaving USB drive mode disconnects and reconnects the serial port for about a second, as the drive is added to it and removed again.
+
+***
+
+## PicoPocket and PicoPocket Royale
+
+| PicoPocket | PicoPocket Royale |
+|:--|:--|
+| <img src="docs/images/PicoPocket.jpg" height="320" alt="A PicoPocket handheld"> | <img src="docs/images/PicoPocketRoyale.jpg" height="320" alt="A PicoPocket Royale with the pico-infonesPlus menu on its display"> |
+| Photo: [Megazoid](https://github.com/Megazoids-Hut) | Photo: [Gavin Knight](https://github.com/DynaMight1124) |
+
+The [PicoPocket](https://github.com/Megazoids-Hut/PicoPocket) and the [PicoPocket Royale](https://github.com/Megazoids-Hut/PicoPocket-Royale) are handhelds by Megazoid's Hut, built around a Raspberry Pi Pico or Pico 2. They have a 320x240 display, a D-pad, four buttons, a speaker and a microSD card slot. The PicoPocket is also described on [Hackster.io](https://www.hackster.io/megazoid/picopocket-cb00f7). Both use the same file, `picoPhoenix_PicoPocket_arm.uf2`. This emulator needs an RP2350, so it runs only on the Pico 2 versions of the handhelds.
+
+- **Controls:** the D-pad, A and B are the controls of player 1, with the buttons of a NES controller: **B** fires and **A** uses the shield. X (top left) is SELECT, which inserts a coin, and Y (top right) is START, so X + Y opens the settings menu.
+- **Picture:** as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck), and the settings menu leaves out the same entries. The display takes about 19.5 ms to receive a picture, so it shows about 51 pictures per second; the game itself keeps its full speed.
+- **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the picture looks like a photographic negative, set **Invert Colors** in the settings menu to ON. The choice is stored in `/lcd.txt` on the SD card and applies to every emulator and to [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). The file can also be written on a computer: the line `INVERT=1` inverts the colors, `INVERT=0` does not.
+- **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone jack. *Volume* in the settings menu sets the level.
+- **No PSRAM** is needed: the game runs in the internal memory of the RP2350.
 
 ***
 
@@ -140,7 +158,7 @@ The two layout columns name the buttons as on a SNES controller. On an Xbox pad,
 | START + A | Frame rate display on/off |
 | SELECT + START | Settings menu |
 
-USB game controllers, NES and SNES controllers on the GPIO ports and the Wii Classic controller are supported, as in the other emulators of this family. A USB keyboard plays as a NES controller: the arrow keys move, **S** is START and **A** is SELECT. Fire has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button; the other buttons that fire do so with single shots. The coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. While START is held, A switches the frame rate display (top left, in the border) on or off, and the other face buttons do nothing; the same setting is also in the settings menu.
+USB game controllers, NES and SNES controllers on the GPIO ports and the Wii Classic controller are supported, as in the other emulators of this family. On the PicoPocket handhelds, their own buttons are the controls of player 1; see [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale). A USB keyboard plays as a NES controller: the arrow keys move, **S** is START and **A** is SELECT. Fire has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button; the other buttons that fire do so with single shots. The coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. While START is held, A switches the frame rate display (top left, in the border) on or off, and the other face buttons do nothing; the same setting is also in the settings menu.
 
 The game starts with its factory defaults: 3 lives, a bonus ship at 3,000 and 30,000 points, and 1 coin for 1 credit. These can be changed in the settings menu; see [DIP switches](#dip-switches).
 
@@ -175,7 +193,7 @@ Both pictures appear upright once the monitor is turned as described in the tabl
 
 ## Settings menu
 
-**SELECT + START** opens the settings menu during the game. Besides *Tate mode*, it offers the screen mode with or without scanlines (on boards with HSTX output; PicoDVI boards have no scanlines), the FPS overlay, audio on/off, the button layout, rapid fire on B, the external audio output, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100 and the Olimex RP2040-PICO-PC (a short tune plays while it is selected), the Fruit Jam VU meter, *Reset Game*, the game's [DIP switches](#dip-switches), the controller test, BOOTSEL mode and USB drive mode. When started from pico-bootLoader, it also offers *Return to boot loader*.
+**SELECT + START** opens the settings menu during the game. Besides *Tate mode*, it offers the screen mode with or without scanlines (on boards with HSTX output; PicoDVI boards have no scanlines), the FPS overlay, audio on/off, the button layout, rapid fire on B, the external audio output, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100, the Olimex RP2040-PICO-PC and the PicoPocket handhelds (a short tune plays while it is selected), *Invert Colors* on the PicoPocket handhelds, the Fruit Jam VU meter, *Reset Game*, the game's [DIP switches](#dip-switches), the controller test, BOOTSEL mode and USB drive mode. When started from pico-bootLoader, it also offers *Return to boot loader*.
 
 The settings are stored on the SD card in `/settings_ARC.dat`, a file shared by all arcade games of this family. The game has no save states, and high scores are not kept after a reset or power cycle.
 
