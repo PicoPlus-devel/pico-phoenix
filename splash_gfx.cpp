@@ -21,6 +21,7 @@ void splashPage(MenuGfx::Splash &page)
         {nullptr, "@adafruit"},
     };
     page.picture = &splashPicture;
+    page.clip = &splashPictureClip;
     page.title = "Pico-Phoenix";
     page.subtitle = "Phoenix arcade emulator";
     page.credits = credits;
