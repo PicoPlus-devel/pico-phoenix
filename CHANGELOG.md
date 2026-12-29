@@ -19,6 +19,7 @@ The game ROMs are not included. Copy MAME's `phoenix.zip` to `/roms/arcade/PHOEN
 - **Button clicks.** With *Button clicks* in the settings menu, a short click is heard when a button is pressed in the settings. It is off by default.
 - **Messages.** The screen that says which files are missing has a new look.
 - **PicoPocket.** The controller test in the settings menu shows the built-in buttons, and SELECT + UP leaves it. Before, it did not react and the board had to be switched off. The sound no longer drops out for a moment every few seconds.
+- **SD card.** When the board was reset while it read the SD card, the card was sometimes not found until the next reset.
 
 See [Graphical menu](https://github.com/PicoPlus-devel/pico-phoenix#graphical-menu).
 
