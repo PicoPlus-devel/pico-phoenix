@@ -513,7 +513,7 @@ void PHX_HOT(phx_render)(const phx_gfx_t *g, const phx_video_t *v, phx_orient_t 
  * ------------------------------------------------------------------------ */
 
 #define DIP_ROW(label, text, port, mask, names, values) \
-    {label, text ". Saving restarts game", port, mask, sizeof(values), names, values}
+    {label, text ". Restarts the game", port, mask, sizeof(values), names, values}
 
 static const char *const coin_names[] = {"2 coins, 1 credit", "1 coin, 1 credit"};
 static const uint8_t coin_values[] = {0x10, 0x00};

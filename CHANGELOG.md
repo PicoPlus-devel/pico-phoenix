@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.4.1** adds support for the PicoPocket and PicoPocket Royale handhelds.
+**v0.5** adds a graphical menu, with settings that open over the running game, three color themes and a splash screen with a tune.
 
 pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI/DVI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
@@ -10,16 +10,24 @@ pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI
 
 The game ROMs are not included. Copy MAME's `phoenix.zip` to `/roms/arcade/PHOENIX` on the SD card, as it is or unzipped. See the [README](https://github.com/PicoPlus-devel/pico-phoenix#game-data).
 
+# v0.5
+
+<img src="https://github.com/PicoPlus-devel/pico-phoenix/raw/main/docs/screenshots/graphical-menu.png" alt="The splash screen, the settings over a running game, the game's DIP switches and a message about the game files">
+
+- **Settings.** The settings open in a panel, and the game stays visible behind it. The DIP switches of the game have a group of their own. The controller test and USB drive mode have a new look as well, and *System info* shows the version, the board and the free space. Changes are saved when the settings are closed, and the menu asks first when a change restarts the game.
+- **Select button.** When the game is not on the SD card, Select now opens the settings, where you find USB drive mode. During the game, Select+Start still opens them.
+- **Themes.** Choose Dark, Light or NES grey with *Theme* in the settings menu.
+- **Splash screen.** A new splash screen, with a game playing on the arcade cabinet, a short 8-bit tune and a small firework. *Startup tune* in the settings menu turns it off.
+- **Button clicks.** With *Button clicks* in the settings menu, a short click is heard when a button is pressed in the settings. It is off by default.
+- **Messages.** The screen that says which files are missing has a new look.
+- **PicoPocket.** The controller test in the settings menu shows the built-in buttons, and SELECT + UP leaves it. Before, it did not react and the board had to be switched off. The sound no longer drops out for a moment every few seconds.
+- **SD card.** When the board was reset while it read the SD card, the card was sometimes not found until the next reset.
+
+See [Graphical menu](https://github.com/PicoPlus-devel/pico-phoenix#graphical-menu).
+
 # v0.4.1
 
 - **PicoPocket and PicoPocket Royale.** The game now runs on these handhelds with a Raspberry Pi Pico 2, with their own display, buttons and speaker, standalone or started from pico-bootLoader. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-phoenix#picopocket-and-picopocket-royale) in the readme.
-
-# v0.4
-
-- **Adafruit Fruit Jam Touch Deck.** The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. *Tate mode* works with the Fruit Jam turned on its side. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-phoenix#fruit-jam-touch-deck) in the readme.
-- **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
-- **Button layout.** A NES controller now fires with B and uses the shield with A. Controllers with four face buttons follow the new *Button Layout* setting, as in pico-infonesPlus. NES, the default, fires with the bottom button and uses the shield with the right one. SNES fires with Y and uses the shield with B. Rapid fire follows the fire button and is now called *Rapid Fire on B*.
-- **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
 
 # previous changes
 
