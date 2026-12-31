@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.5** adds a graphical menu, with settings that open over the running game, three color themes and a splash screen with a tune.
+**v1.0** adds a graphical menu, with settings that open over the running game, three color themes and a splash screen with a tune.
 
 pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI/DVI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
@@ -10,7 +10,7 @@ pico-phoenix: the arcade game Phoenix (Amstar, 1980) for RP2350 boards with HDMI
 
 The game ROMs are not included. Copy MAME's `phoenix.zip` to `/roms/arcade/PHOENIX` on the SD card, as it is or unzipped. See the [README](https://github.com/PicoPlus-devel/pico-phoenix#game-data).
 
-# v0.5
+# v1.0
 
 <img src="https://github.com/PicoPlus-devel/pico-phoenix/raw/main/docs/screenshots/graphical-menu.png" alt="The splash screen, the settings over a running game, the game's DIP switches and a message about the game files">
 
